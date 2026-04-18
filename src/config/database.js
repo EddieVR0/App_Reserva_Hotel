@@ -13,5 +13,7 @@ const db = new sqlite3.Database(dbPath, (err) => {
   }
 });
 
+// exportamos base de datos a los modelos para que puedan usarla y hacer consultas a la base de datos
+
 module.exports = db;
  

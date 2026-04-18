@@ -1,4 +1,4 @@
-export function initCrear() {
+function initCrear() {
   const form = document.getElementById("formReserva");
   if (!form) return;
 
@@ -23,5 +23,7 @@ export function initCrear() {
 
     const data = await res.json();
     alert(data.message || data.error);
+    form.reset();
   });
 }
+window.addEventListener("DOMContentLoaded", initCrear);

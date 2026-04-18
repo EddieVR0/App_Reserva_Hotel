@@ -1,5 +1,8 @@
-export function initEliminar() {
+function initEliminar() {
+
   const form = document.getElementById("formEliminar");
+  const mostrarID = document.getElementById("verId");
+
   if (!form) return;
 
   form.addEventListener("submit", async (e) => {
@@ -14,4 +17,16 @@ export function initEliminar() {
     const data = await res.json();
     alert(data.message || data.error);
   });
+
+  if (mostrarID) {
+    mostrarID.addEventListener("click", async (e) => {
+      e.preventDefault();
+
+      const res = await fetch("http://localhost:3000/reservas");
+      const data = await res.json();
+
+      alert("IDs de reservas:\n" + data.map(r => r.id + " - " + r.nombre).join("\n"));
+    });
+  }
 }
+initEliminar();

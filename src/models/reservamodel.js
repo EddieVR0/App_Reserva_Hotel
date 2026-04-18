@@ -31,11 +31,13 @@ const getReservas = (callback) => {
 };
 
 
-//  esta funcion es para crear una nueva reserva en la base de datos atraves de estos parametros bien sencillo
-
-const LIMITE = 50;
+// funcion para crear una nueva reserva 
+// y logica para validar que no se sobrepase el limite de personas por dia, que en este caso es 50 personas
 
 const createReserva = (nombre, fecha, cantidad_personas, callback) => {
+  
+  const LIMITE = 50;
+
   db.get(
     `SELECT SUM(cantidad_personas) as total FROM reservas WHERE fecha = ?`,
     [fecha],
@@ -45,7 +47,7 @@ const createReserva = (nombre, fecha, cantidad_personas, callback) => {
       const total = row?.total || 0;
 
       if (total + cantidad_personas > LIMITE) {
-        return callback(null, { error: "No hay cupo disponible" });
+        return callback(null, { error: "El limite son 50 personas" });
       }
 
       db.run(

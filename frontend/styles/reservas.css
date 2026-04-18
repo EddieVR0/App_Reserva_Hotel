@@ -1,0 +1,98 @@
+body {
+    margin: 0;
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+}
+
+/* Título principal */
+h1 {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    text-align: center;
+    color: #2a5f82;
+    margin-top: 80px;
+    margin-bottom: 20px;
+}
+
+/* Contenedor de reservas */
+#listaReservas {
+    margin: auto;
+    width: 80%;
+    background-color: #2c3e50;
+    padding: 20px;
+    border-radius: 8px;
+    color: white;
+    font-family: 'Segoe UI', sans-serif;
+    box-shadow: 0 4px 8px rgba(0,0,0,0.2);
+}
+
+
+
+/* Links (simulan botones como el nav anterior) */
+.links {
+    margin: auto;
+    margin-bottom: 40px;
+    margin-top: 20px;
+}
+
+
+.links a {
+  
+    text-decoration: none;
+    color: white;
+    font-family: 'Segoe UI', sans-serif;
+    font-weight: 600;
+    padding: 10px 20px;
+    background-color: #34495e;
+    border-radius: 5px;
+    transition: all 0.3s ease;
+    margin-left: 30px !important ;
+}
+
+/* Hover igual que tu diseño */
+a:hover {
+    background-color: #3498db;
+    transform: translateY(-2px);
+    box-shadow: 0 4px 8px rgba(0,0,0,0.2);
+}
+
+/* Centrar los links abajo */
+body > a {
+    margin: 0 auto;
+    text-align: center;
+}
+
+/* Opcional: agrupar links en una "fila centrada" */
+body {
+    align-items: center;
+}
+/* Contenedor general */
+#listaReservas {
+    margin: auto;
+    width: 80%;
+    max-width: 500px;
+    display: flex;    
+    flex-direction: column;
+    gap: 35px;
+}
+
+/* Cada reserva como tarjeta */
+.reserva-card {
+    background-color: #3e5770;
+    color: white;
+    padding: 15px 20px;
+    border-radius: 8px;
+    font-family: 'Segoe UI', sans-serif;
+    box-shadow: 0 4px 8px rgba(0,0,0,0.2);
+    transition: all 0.3s ease;
+}
+
+.reserva-card:hover {
+    transform: translateY(-3px);
+    background-color: #34495e;
+}
+
+/* Texto interno */
+.reserva-card p {
+    margin: 5px 0;
+}
